@@ -22,7 +22,7 @@ import torch
 from grackle_pinn.model import PINN
 from grackle_pinn.param import build as build_param
 from grackle_pinn import physics_terms as PTERMS
-PHYS_FUNCS = {"P3": PTERMS.p3_energy_monotone, "P4": PTERMS.p4_chemistry, "P5": PTERMS.p5_equilibrium, "P6": PTERMS.p6_energy}
+PHYS_FUNCS = {"P3": PTERMS.p3_energy_monotone, "P4": PTERMS.p4_chemistry, "P4i": PTERMS.p4_chemistry_implicit, "P5": PTERMS.p5_equilibrium, "P6": PTERMS.p6_energy}
 from grackle_pinn.data_utils import GrackleDataset
 from grackle_pinn.physics import PhysicsLossManager
 from grackle_pinn.evaluate import window_rollout_score
@@ -215,7 +215,7 @@ def main():
                     gd = torch.autograd.grad(loss_data, list(model.parameters()), retain_graph=True)
                     gp = torch.autograd.grad(phys_raw, list(model.parameters()), retain_graph=True)
                     nd = torch.sqrt(sum((g ** 2).sum() for g in gd)); npph = torch.sqrt(sum((g ** 2).sum() for g in gp))
-                    gn_factor = float(nd / (npph + 1e-30))
+                    gn_factor = min(float(nd / (npph + 1e-30)), 1e4)   # cap: a term with a near-zero gradient must not blow up the loss
                 if cfg["physics_scheme"] == "ramp":
                     scale = min(1.0, step / (cfg["ramp_fraction"] * planned_steps))
                 elif cfg["physics_scheme"] == "gradnorm":

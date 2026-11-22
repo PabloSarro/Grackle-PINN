@@ -551,3 +551,7 @@ Living record of the improvement work on branch `improvements-nov2026`. It lists
 - `S1-P4P6P5` | 2026-11-22 | B3 swarm 1 (gradient-norm weight 1, 600 epochs, full REF-B, report parameterisation) | `refB_train.npz`, valid `refB_valid.npz` | `configs/swarm1/S1-P4P6P5.json`: P4 + P5 + P6 | env540 / normal, job 3262936 | queued | - | -
 
   - 2026-11-22 | Swarm 1 submitted, 6 runs (`configs/swarm1/`, commit 7851da8). Same budget and data as the weighting test `W3-*`. Code change before submission: the gradient-norm scale is capped at 1e4 (a term with a near-zero gradient, such as P3 when nothing increases, would otherwise blow the loss up); `P4i` (implicit chemistry) added to the training loop. Limits: one seed; gradient-norm weight 1 only. Scoring when the runs finish, against `W3-none` and `W3-P4-fix10` on `refB_valid`.
+- `S2-P4P5` | 2026-11-22 | B3 swarm 2 (gradient-norm weight 1, 600 epochs, full REF-B) | `refB_train.npz` | `configs/swarm2/S2-P4P5.json`: P4 + P5 (main comparison: against `W3-P4-gn1`, the same settings with P4 alone) | account `cs-302`, QOS `cs-302`, job 3263266 | queued | - | -
+- `S2-P5P6` | 2026-11-22 | B3 swarm 2 | same | `configs/swarm2/S2-P5P6.json`: P5 + P6 | account `math-454`, QOS `math-454`, job 3263267 | queued | - | -
+
+  - 2026-11-22 | Swarm 2 submitted: P4 + P5 (`S2-P4P5`, job 3263266) and P5 + P6 (`S2-P5P6`, job 3263267), same settings as swarm 1 (`configs/swarm2/`). Main comparison: `S2-P4P5` against `W3-P4-gn1` (P4 alone, identical settings) and against `S1-P5`.
